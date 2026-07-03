@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRAISE OTUKA — Full Stack Developer, Startup Builder, Content Creator</title>
+   <meta name="description" content="PRAISE OTUKA — Full Stack Developer, Startup Builder, Content Creator. Building scalable web applications and crafting clear, accessible solutions across Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================================
+   TOKENS
+=============================================================== */
+:root{
+  --cyan:#00F5FF;
+  --blue:#0066FF;
+  --purple:#8A2BE2;
+  --pink:#FF00FF;
+  --bg-black:#050505;
+  --bg-navy:#0A0F1E;
+  --white:#FFFFFF;
+  --gray:#B3B3B3;
+  --glass: rgba(10,15,30,0.55);
+  --glass-border: rgba(0,245,255,0.18);
+  --font-head: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --ease: cubic-bezier(.16,.84,.44,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{background:var(--bg-black);}
+
+body{
+  font-family:var(--font-body);
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(0,102,255,0.16), transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(138,43,226,0.14), transparent 50%),
+    linear-gradient(180deg, var(--bg-black), var(--bg-navy) 30%, var(--bg-black) 100%);
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+
+::selection{ background:var(--purple); color:var(--white); }
+
+/* scrollbar */
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--bg-black);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--purple)); border-radius:6px;}
+
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea{font-family:inherit;}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  letter-spacing:.35em;
+  font-size:.72rem;
+  color:var(--cyan);
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  margin-bottom:1rem;
+}
+.eyebrow::before{
+  content:'';
+  width:26px;height:1px;
+  background:linear-gradient(90deg, var(--cyan), transparent);
+}
+
+.section-title{
+  font-family:var(--font-head);
+  font-weight:900;
+  font-size:clamp(2rem, 4.5vw, 3.2rem);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  line-height:1.1;
+  background:linear-gradient(120deg, #fff 30%, var(--cyan) 70%, var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:.6rem;
+}
+.section-sub{
+  color:var(--gray);
+  max-width:560px;
+  font-size:1rem;
+  line-height:1.7;
+  margin-bottom:3rem;
+}
+.section-head{ text-align:center; margin: 0 auto 3.5rem; max-width:700px; }
+.section-head .section-sub{ margin-left:auto; margin-right:auto; }
+
+.section{
+  padding: 8rem 8vw;
+  position:relative;
+  z-index:2;
+}
+@media(max-width:900px){ .section{ padding: 5.5rem 6vw; } }
+
+/* glass */
+.glass{
+  background:var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+  position:relative;
+}
+.glass::before{
+  content:'';
+  position:absolute; inset:0;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(135deg, rgba(0,245,255,.5), rgba(138,43,226,.15) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+  opacity:.7;
+}
+
+.btn{
+  font-family:var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-size:.82rem;
+  padding:.95rem 2.1rem;
+  border-radius:6px;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  background:rgba(0,245,255,0.05);
+  position:relative;
+  overflow:hidden;
+  transition: color .35s var(--ease), box-shadow .35s var(--ease), transform .25s var(--ease);
+  display:inline-flex; align-items:center; gap:.6rem;
+}
+.btn::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, var(--cyan), var(--purple));
+  transform:translateX(-101%);
+  transition: transform .4s var(--ease);
+  z-index:-1;
+}
+.btn:hover{ color:var(--bg-black); box-shadow:0 0 28px rgba(0,245,255,.55); transform:translateY(-2px); }
+.btn:hover::before{ transform:translateX(0); }
+.btn.solid{ background:linear-gradient(90deg, var(--cyan), var(--blue)); color:var(--bg-black); border-color:transparent; font-weight:700;}
+.btn.solid::before{ background:linear-gradient(90deg, var(--purple), var(--pink)); }
+.btn.ghost{ border-color:rgba(179,179,179,.35); color:var(--gray); }
+.btn.ghost::before{ background:linear-gradient(90deg, var(--purple), var(--cyan)); }
+.btn.ghost:hover{ color:var(--bg-black); }
+.btn.small{ padding:.6rem 1.2rem; font-size:.72rem; }
+
+/* ============================================================
+   BOOT SEQUENCE (signature element)
+=============================================================== */
+#boot{
+  position:fixed; inset:0; z-index:9999;
+  background:var(--bg-black);
+  display:flex; align-items:center; justify-content:center;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+#boot.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.boot-box{
+  width:min(560px, 84vw);
+  font-family:var(--font-mono);
+  color:var(--cyan);
+  font-size:.85rem;
+  line-height:1.9;
+}
+.boot-line{ opacity:0; white-space:pre-wrap; }
+.boot-line .ok{ color:#39FF88; }
+.boot-bar-track{
+  width:100%; height:4px; background:rgba(0,245,255,.12); margin-top:1.2rem; border-radius:2px; overflow:hidden;
+}
+.boot-bar-fill{
+  height:100%; width:0%; background:linear-gradient(90deg, var(--cyan), var(--purple));
+  box-shadow:0 0 12px var(--cyan);
+  transition: width 1.6s var(--ease);
+}
+.boot-percent{ font-family:var(--font-mono); color:var(--gray); font-size:.75rem; margin-top:.5rem; }
+
+/* ============================================================
+   AMBIENT BACKGROUND
+=============================================================== */
+#bg-grid{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,245,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 90%);
+  animation: gridPan 26s linear infinite;
+}
+@keyframes gridPan{ from{background-position:0 0,0 0;} to{background-position:46px 46px, 46px 46px;} }
+
+#particles{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+.cursor-glow{
+  position:fixed; width:340px; height:340px; border-radius:50%;
+  background:radial-gradient(circle, rgba(0,245,255,.10), transparent 70%);
+  pointer-events:none; z-index:1; transform:translate(-50%,-50%);
+  transition: opacity .3s ease;
+  will-change:left, top;
+}
+
+.scanline{
+  position:fixed; left:0; right:0; height:2px; z-index:5; pointer-events:none;
+  background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity:.5; box-shadow:0 0 12px var(--cyan);
+  animation: scan 7s linear infinite;
+}
+@keyframes scan{ 0%{top:-2%;} 100%{top:102%;} }
+
+.noise{
+  position:fixed; inset:0; z-index:6; pointer-events:none; opacity:.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   NAV
+=============================================================== */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 1.3rem 4vw;
+  backdrop-filter: blur(14px);
+  background:rgba(5,5,5,.35);
+  border-bottom:1px solid rgba(0,245,255,.08);
+  transition: padding .3s ease, background .3s ease;
+}
+.logo{
+  font-family:var(--font-head); font-weight:900; letter-spacing:.08em;
+  font-size:1.15rem; color:var(--white);
+  display:flex; align-items:center; gap:.6rem;
+}
+.logo span{ color:var(--cyan); }
+.logo .dot{ width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:pulseDot 2s infinite; }
+@keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+nav ul{ display:flex; gap:2.4rem; }
+nav a{
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--gray); position:relative; padding-bottom:6px; transition:color .3s;
+}
+nav a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  transition:width .35s var(--ease); box-shadow:0 0 8px var(--cyan);
+}
+nav a:hover, nav a.active{ color:var(--white); }
+nav a:hover::after, nav a.active::after{ width:100%; }
+
+.nav-cta{ display:flex; align-items:center; gap:1.4rem; }
+.burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; z-index:110; }
+.burger span{ width:26px; height:2px; background:var(--cyan); box-shadow:0 0 6px var(--cyan); transition:.3s; }
+
+@media(max-width:900px){
+  nav{ position:fixed; inset:0 0 0 30%; background:rgba(5,8,16,.97); backdrop-filter:blur(20px);
+    display:flex; align-items:center; justify-content:center;
+    transform:translateX(100%); transition:transform .45s var(--ease); border-left:1px solid var(--glass-border); }
+  nav.open{ transform:translateX(0); }
+  nav ul{ flex-direction:column; gap:2.2rem; text-align:right; padding-right:2.5rem;}
+  nav ul a{ font-size:1rem; }
+  .burger{ display:flex; }
+  .nav-cta .btn{ display:none; }
+}
+
+/* ============================================================
+   HERO
+=============================================================== */
+.hero{
+  min-height:100vh; display:flex; align-items:center; position:relative; z-index:2;
+  padding: 8rem 8vw 4rem;
+}
+.hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:center; width:100%; }
+@media(max-width:1000px){ .hero-grid{ grid-template-columns:1fr; text-align:center; } .hero-visual{ order:-1; margin:0 auto; } }
+
+.hero-kicker{
+  font-family:var(--font-mono); color:var(--cyan); letter-spacing:.3em; font-size:.78rem;
+  text-transform:uppercase; display:inline-flex; align-items:center; gap:.7rem; margin-bottom:1.6rem;
+}
+.hero-kicker .bar{ width:36px; height:1px; background:var(--cyan); box-shadow:0 0 6px var(--cyan); }
+
+.hero h1{
+  font-family:var(--font-head); font-weight:900; text-transform:uppercase;
+  font-size:clamp(2.4rem, 6vw, 4.6rem); line-height:1.02; letter-spacing:.01em;
+  margin-bottom:1.2rem;
+}
+.hero h1 .glitch{
+  position:relative; display:inline-block; color:var(--white);
+}
+.hero h1 .accent{
+  background:linear-gradient(120deg, var(--cyan), var(--purple) 55%, var(--pink));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.type-line{
+  font-family:var(--font-mono); font-size:clamp(1rem,2vw,1.25rem); color:var(--gray);
+  min-height:1.6em; margin-bottom:1.6rem;
+}
+.type-line .cursor-blink{ color:var(--cyan); animation:blink 1s steps(1) infinite; }
+@keyframes blink{ 50%{opacity:0;} }
+
+.hero p.desc{ color:var(--gray); max-width:520px; line-height:1.8; margin-bottom:2.4rem; }
+@media(max-width:1000px){ .hero p.desc{ margin-left:auto; margin-right:auto; } }
+
+.hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.6rem; }
+@media(max-width:1000px){ .hero-actions{ justify-content:center; } }
+
+.hero-stats{ display:flex; gap:2.4rem; flex-wrap:wrap; }
+@media(max-width:1000px){ .hero-stats{ justify-content:center; } }
+.hero-stats .stat b{ display:block; font-family:var(--font-head); font-size:1.6rem; color:var(--cyan); text-shadow:0 0 16px rgba(0,245,255,.5); }
+.hero-stats .stat span{ font-family:var(--font-mono); font-size:.7rem; letter-spacing:.15em; color:var(--gray); text-transform:uppercase; }
+
+.hero-visual{ position:relative; width:min(420px, 90vw); aspect-ratio:1/1; margin-left:auto; }
+.holo-ring{
+  position:absolute; inset:0; border-radius:50%;
+  border:1px solid rgba(0,245,255,.35);
+  box-shadow: inset 0 0 40px rgba(0,245,255,.12), 0 0 40px rgba(138,43,226,.12);
+  animation: spin 22s linear infinite;
+}
+.holo-ring::before, .holo-ring::after{
+  content:''; position:absolute; border-radius:50%; border:1px dashed rgba(138,43,226,.35);
+}
+.holo-ring::before{ inset:34px; animation: spin 16s linear infinite reverse; }
+.holo-ring::after{ inset:68px; border-style:solid; border-color:rgba(255,0,255,.25); }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.holo-core{
+   position:absolute; inset:26%; border-radius:50%; overflow:hidden;
+   background: linear-gradient(160deg, rgba(0,245,255,.18), rgba(138,43,226,.22));
+   border:1px solid rgba(0,245,255,.5);
+   box-shadow: 0 0 60px rgba(0,245,255,.25), inset 0 0 40px rgba(0,0,0,.4);
+   display:flex; align-items:center; justify-content:center;
+ }
+  .holo-core img{ position:absolute; inset:-2px; width:calc(100% + 4px); height:calc(100% + 4px); object-fit:cover; border-radius:50%; }
+ .holo-core i{ font-size:3.6rem; color:var(--cyan); opacity:.85; filter:drop-shadow(0 0 14px var(--cyan)); }
+
+.float-icon{
+  position:absolute; width:52px; height:52px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+  animation: floaty 5s ease-in-out infinite;
+}
+.float-icon i{ filter:drop-shadow(0 0 8px currentColor); }
+.float-icon:nth-child(1){ top:-4%; left:6%; animation-delay:0s; color:var(--cyan); }
+.float-icon:nth-child(2){ top:12%; right:-6%; animation-delay:.7s; color:var(--purple); }
+.float-icon:nth-child(3){ bottom:6%; left:-8%; animation-delay:1.4s; color:var(--pink); }
+.float-icon:nth-child(4){ bottom:-4%; right:12%; animation-delay:2.1s; color:var(--blue); }
+@keyframes floaty{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-16px); } }
+
+.scroll-cue{
+  position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  font-family:var(--font-mono); font-size:.68rem; color:var(--gray); letter-spacing:.2em;
+}
+.scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--cyan),transparent); animation:scrollLine 2s infinite; }
+@keyframes scrollLine{ 0%{ opacity:0; transform:scaleY(0);} 40%{opacity:1; transform:scaleY(1);} 100%{opacity:0; transform:scaleY(1) translateY(10px);} }
+
+/* reveal utility */
+.reveal{ opacity:0; transform:translateY(36px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+.reveal-delay-1.in{ transition-delay:.1s; }
+.reveal-delay-2.in{ transition-delay:.2s; }
+.reveal-delay-3.in{ transition-delay:.3s; }
+
+/* ============================================================
+   ABOUT
+=============================================================== */
+.about-grid{ display:grid; grid-template-columns: .9fr 1.1fr; gap:3rem; align-items:start; }
+@media(max-width:900px){ .about-grid{ grid-template-columns:1fr; } }
+.about-panel{ padding:2.4rem; }
+.about-panel h3{ font-family:var(--font-head); font-size:1rem; letter-spacing:.08em; color:var(--cyan); margin-bottom:1rem; text-transform:uppercase;}
+.about-panel p{ color:var(--gray); line-height:1.85; margin-bottom:1rem; }
+.about-panel p:last-child{ margin-bottom:0; }
+
+.stat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2rem; }
+.stat-card{ padding:1.4rem 1rem; text-align:center; }
+.stat-card .num{ font-family:var(--font-head); font-size:2.1rem; color:var(--cyan); text-shadow:0 0 18px rgba(0,245,255,.4); }
+.stat-card .lab{ font-family:var(--font-mono); font-size:.66rem; color:var(--gray); letter-spacing:.12em; text-transform:uppercase; margin-top:.3rem; }
+
+.highlight-list{ display:flex; flex-direction:column; gap:1.1rem; margin-top:1rem; }
+.highlight-item{ display:flex; gap:1rem; padding:1.2rem; align-items:flex-start; }
+.highlight-item i{ color:var(--purple); font-size:1.1rem; margin-top:.15rem; filter:drop-shadow(0 0 8px var(--purple)); }
+.highlight-item h4{ font-family:var(--font-head); font-size:.9rem; letter-spacing:.03em; margin-bottom:.3rem; }
+.highlight-item p{ color:var(--gray); font-size:.88rem; line-height:1.6; }
+
+/* ============================================================
+   SKILLS
+=============================================================== */
+.skill-tabs{ display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center; margin-bottom:3rem; }
+.skill-tab{
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  padding:.6rem 1.2rem; border-radius:30px; border:1px solid rgba(179,179,179,.25); color:var(--gray);
+  background:rgba(255,255,255,.02); transition:.3s;
+}
+.skill-tab:hover{ color:var(--white); border-color:var(--cyan); }
+.skill-tab.active{ color:var(--bg-black); background:linear-gradient(90deg,var(--cyan),var(--purple)); border-color:transparent; font-weight:700; }
+
+.skill-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1.1rem; }
+.skill-card{ padding:1.3rem 1.4rem; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.skill-card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,245,255,.12); }
+.skill-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:.8rem; }
+.skill-name{ display:flex; align-items:center; gap:.6rem; font-weight:600; font-size:.92rem; }
+.skill-name i{ color:var(--cyan); font-size:1rem; }
+.skill-pct{ font-family:var(--font-mono); font-size:.78rem; color:var(--purple); }
+.skill-bar-track{ height:5px; background:rgba(255,255,255,.06); border-radius:4px; overflow:hidden; }
+.skill-bar-fill{ height:100%; width:0%; border-radius:4px; background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink)); box-shadow:0 0 10px var(--cyan); transition:width 1.4s var(--ease); }
+
+/* ============================================================
+   PROJECTS
+=============================================================== */
+.project-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.8rem; }
+.project-card{
+  position:relative; border-radius:16px; overflow:hidden; height:420px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  border:1px solid var(--glass-border); isolation:isolate;
+}
+.project-card .pc-bg{
+  position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(160deg, var(--card1, #0066FF), var(--card2, #8A2BE2));
+  opacity:.55; transition:transform .6s var(--ease), opacity .6s;
+}
+.project-card:hover .pc-bg{ transform:scale(1.08); opacity:.75; }
+.project-card::after{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg, rgba(5,5,5,.96) 10%, rgba(5,5,5,.55) 55%, rgba(5,5,5,.2));
+}
+.pc-index{ position:absolute; top:1.4rem; left:1.5rem; font-family:var(--font-mono); font-size:.75rem; color:var(--cyan); letter-spacing:.1em; }
+.pc-body{ padding:1.7rem 1.6rem; }
+.pc-tags{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.8rem; }
+.pc-tag{ font-family:var(--font-mono); font-size:.64rem; letter-spacing:.05em; padding:.28rem .6rem; border:1px solid rgba(0,245,255,.35); border-radius:20px; color:var(--cyan); }
+.pc-body h3{ font-family:var(--font-head); font-size:1.25rem; margin-bottom:.5rem; }
+.pc-body p{ color:var(--gray); font-size:.87rem; line-height:1.6; max-height:0; opacity:0; overflow:hidden; transition:max-height .5s var(--ease), opacity .4s, margin .4s; }
+.project-card:hover .pc-body p{ max-height:110px; opacity:1; margin-bottom:1rem; }
+.pc-links{ display:flex; gap:1rem; margin-top:.6rem; }
+.pc-links a{ font-family:var(--font-mono); font-size:.75rem; color:var(--white); display:inline-flex; align-items:center; gap:.4rem; border-bottom:1px solid transparent; transition:.3s; }
+.pc-links a:hover{ color:var(--cyan); border-color:var(--cyan); }
+
+/* ============================================================
+   EXPERIENCE TIMELINE
+=============================================================== */
+.timeline{ position:relative; max-width:900px; margin:0 auto; }
+.timeline::before{
+  content:''; position:absolute; left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%);
+  background:linear-gradient(var(--cyan), var(--purple), var(--pink));
+  box-shadow:0 0 12px var(--cyan);
+}
+@media(max-width:760px){ .timeline::before{ left:14px; } }
+
+.t-item{ position:relative; width:50%; padding:0 3rem 3.4rem; }
+.t-item:nth-child(odd){ left:0; text-align:right; }
+.t-item:nth-child(even){ left:50%; text-align:left; }
+@media(max-width:760px){
+  .t-item, .t-item:nth-child(odd), .t-item:nth-child(even){ left:0; width:100%; text-align:left; padding:0 0 2.6rem 3.2rem; }
+}
+.t-dot{
+  position:absolute; top:.35rem; width:14px; height:14px; border-radius:50%;
+  background:var(--bg-black); border:2px solid var(--cyan); box-shadow:0 0 14px var(--cyan);
+}
+.t-item:nth-child(odd) .t-dot{ right:-7px; }
+.t-item:nth-child(even) .t-dot{ left:-7px; }
+@media(max-width:760px){ .t-item .t-dot, .t-item:nth-child(odd) .t-dot, .t-item:nth-child(even) .t-dot{ left:8px; } }
+
+.t-card{ padding:1.5rem 1.7rem; display:inline-block; text-align:left; max-width:420px; }
+.t-date{ font-family:var(--font-mono); font-size:.72rem; color:var(--purple); letter-spacing:.1em; margin-bottom:.4rem; display:block; }
+.t-card h3{ font-family:var(--font-head); font-size:1.05rem; margin-bottom:.2rem; }
+.t-card .t-role{ color:var(--cyan); font-size:.82rem; margin-bottom:.7rem; display:block; font-family:var(--font-mono); }
+.t-card p{ color:var(--gray); font-size:.87rem; line-height:1.65; }
+
+/* ============================================================
+   SERVICES
+=============================================================== */
+.service-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.6rem; }
+.service-card{ padding:2.2rem 1.8rem; transition:transform .35s var(--ease), box-shadow .35s var(--ease); }
+.service-card:hover{ transform:translateY(-6px); box-shadow:0 16px 40px rgba(138,43,226,.18); }
+.service-icon{
+  width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(0,245,255,.14), rgba(138,43,226,.16));
+  border:1px solid rgba(0,245,255,.3); margin-bottom:1.3rem; font-size:1.4rem; color:var(--cyan);
+}
+.service-card h3{ font-family:var(--font-head); font-size:1.05rem; margin-bottom:.6rem; }
+.service-card p{ color:var(--gray); font-size:.88rem; line-height:1.7; }
+
+/* ============================================================
+   TESTIMONIALS
+=============================================================== */
+.test-wrap{ position:relative; max-width:760px; margin:0 auto; }
+.test-track{ overflow:hidden; }
+.test-slides{ display:flex; transition:transform .6s var(--ease); }
+.test-slide{ min-width:100%; padding:2.6rem; text-align:center; }
+.test-slide i.quote{ color:var(--purple); font-size:1.6rem; margin-bottom:1.2rem; filter:drop-shadow(0 0 10px var(--purple)); }
+.test-slide p{ color:var(--white); font-size:1.05rem; line-height:1.85; margin-bottom:1.6rem; font-weight:500; }
+.test-person{ display:flex; align-items:center; justify-content:center; gap:.9rem; }
+.test-avatar{ width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--purple)); display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:.9rem; color:var(--bg-black); }
+.test-person .name{ font-weight:700; font-size:.9rem; }
+.test-person .role{ color:var(--gray); font-size:.76rem; font-family:var(--font-mono); }
+
+.test-nav{ display:flex; justify-content:center; gap:.7rem; margin-top:1.8rem; }
+.test-dot{ width:9px; height:9px; border-radius:50%; background:rgba(179,179,179,.3); transition:.3s; }
+.test-dot.active{ background:var(--cyan); box-shadow:0 0 10px var(--cyan); width:22px; border-radius:5px; }
+
+/* ============================================================
+   CONTACT
+=============================================================== */
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+@media(max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+.contact-form{ padding:2.4rem; display:flex; flex-direction:column; gap:1.3rem; }
+.field{ position:relative; }
+.field label{ display:block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.1em; color:var(--gray); text-transform:uppercase; margin-bottom:.5rem; }
+.field input, .field textarea{
+  width:100%; background:rgba(255,255,255,.03); border:1px solid rgba(179,179,179,.25); border-radius:8px;
+  padding:.85rem 1rem; color:var(--white); font-size:.92rem; transition:border-color .3s, box-shadow .3s;
+}
+.field textarea{ resize:vertical; min-height:120px; }
+.field input:focus, .field textarea:focus{ outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,245,255,.12), 0 0 18px rgba(0,245,255,.18); }
+.form-msg{ font-family:var(--font-mono); font-size:.78rem; color:var(--cyan); min-height:1.2em; }
+
+.contact-info{ padding:2.4rem; display:flex; flex-direction:column; gap:1.6rem; justify-content:center; }
+.info-row{ display:flex; align-items:center; gap:1rem; }
+.info-row .ic{ width:46px; height:46px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(0,245,255,.08); border:1px solid rgba(0,245,255,.3); color:var(--cyan); flex-shrink:0; }
+.info-row .lab{ font-family:var(--font-mono); font-size:.68rem; color:var(--gray); text-transform:uppercase; letter-spacing:.1em; }
+.info-row .val{ font-weight:600; font-size:.95rem; }
+.social-row{ display:flex; gap:.9rem; margin-top:.6rem; }
+.social-row a{ width:42px; height:42px; border-radius:50%; border:1px solid rgba(179,179,179,.3); display:flex; align-items:center; justify-content:center; transition:.3s; }
+.social-row a:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 16px rgba(0,245,255,.35); transform:translateY(-3px); }
+
+/* ============================================================
+   FOOTER
+=============================================================== */
+footer{ position:relative; z-index:2; padding:3rem 8vw 2.2rem; text-align:center; }
+.foot-divider{ height:1px; background:linear-gradient(90deg, transparent, var(--cyan), var(--purple), var(--pink), transparent); margin-bottom:2rem; box-shadow:0 0 10px rgba(0,245,255,.3); }
+footer .flogo{ font-family:var(--font-head); font-weight:900; letter-spacing:.08em; margin-bottom:1rem; }
+footer .fsocial{ display:flex; justify-content:center; gap:1rem; margin-bottom:1.4rem; }
+footer .fsocial a{ width:40px; height:40px; border-radius:50%; border:1px solid rgba(179,179,179,.25); display:flex; align-items:center; justify-content:center; transition:.3s; }
+footer .fsocial a:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 14px rgba(0,245,255,.3); }
+footer .copy{ font-family:var(--font-mono); font-size:.75rem; color:var(--gray); }
+
+#to-top{
+  position:fixed; bottom:2rem; right:2rem; z-index:60;
+  width:48px; height:48px; border-radius:50%; border:1px solid var(--cyan); color:var(--cyan);
+  background:rgba(5,5,5,.6); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transform:translateY(10px);
+  transition:.35s var(--ease);
+}
+#to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+#to-top:hover{ box-shadow:0 0 20px var(--cyan); color:var(--bg-black); background:var(--cyan); }
+
+/* focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--cyan); outline-offset:3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- BOOT SEQUENCE -->
+ <div id="boot" aria-hidden="true">
+   <div class="boot-box">
+     <div class="boot-line" data-t="&gt; INITIALIZING PORTFOLIO...">&gt; INITIALIZING PORTFOLIO...</div>
+     <div class="boot-line" data-t="&gt; LOADING PROFILE.EXE <span class='ok'>[OK]</span>">&gt; LOADING PROFILE.EXE <span class="ok">[OK]</span></div>
+     <div class="boot-line" data-t="&gt; CONNECTING TO NETWORK <span class='ok'>[OK]</span>">&gt; CONNECTING TO NETWORK <span class="ok">[OK]</span></div>
+     <div class="boot-line" data-t="&gt; RENDERING INTERFACE...">&gt; RENDERING INTERFACE...</div>
+     <div class="boot-bar-track"><div class="boot-bar-fill" id="bootBar"></div></div>
+     <div class="boot-percent" id="bootPct">0%</div>
+   </div>
+ </div>
+
+<div id="bg-grid"></div>
+<canvas id="particles"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="scanline"></div>
+<div class="noise"></div>
+
+<!-- HEADER -->
+<header>
+   <a href="#home" class="logo"><span class="dot"></span>PRAISE<span>_OTUKA</span></a>
+  <nav id="nav">
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-cta">
+    <a href="#contact" class="btn small solid">Let's Talk</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+ <section class="hero" id="home">
+   <div class="hero-grid">
+     <div class="hero-copy">
+       <div class="hero-kicker"><span class="bar"></span>PRAISE OTUKA // WELCOME</div>
+       <h1><span class="glitch" data-text="PRAISE OTUKA">PRAISE OTUKA</span><br><span class="accent">FULL STACK DEVELOPER<br>STARTUP BUILDER</span></h1>
+       <div class="type-line"><span id="typeTarget"></span><span class="cursor-blink">▌</span></div>
+       <p class="desc">Startup-minded Full-Stack Developer and Online English Teacher with expertise in Python/Django and modern frontend tools. Combines technical skills with creative problem-solving to build scalable applications and engaging educational experiences.</p>
+       <div class="hero-actions">
+         <a href="#projects" class="btn solid"><i class="fa-solid fa-diagram-project"></i> View Projects</a>
+         <a href="#contact" class="btn ghost"><i class="fa-solid fa-bolt"></i> Initiate Contact</a>
+       </div>
+       <div class="hero-stats">
+         <div class="stat"><b class="counter" data-target="3">0</b><span>Years Exp.</span></div>
+         <div class="stat"><b class="counter" data-target="12">0</b><span>Projects Shipped</span></div>
+         <div class="stat"><b class="counter" data-target="8">0</b><span>Technologies</span></div>
+         <div class="stat"><b class="counter" data-target="95">0</b><span>Client Satisfaction %</span></div>
+       </div>
+     </div>
+     <div class="hero-visual">
+       <div class="holo-ring"></div>
+        <div class="holo-core"><img src="profile.jpg" alt="Praise Otuka"></div>
+       <div class="float-icon glass"><i class="fa-brands fa-python"></i></div>
+       <div class="float-icon glass"><i class="fa-brands fa-react"></i></div>
+       <div class="float-icon glass"><i class="fa-brands fa-html5"></i></div>
+       <div class="float-icon glass"><i class="fa-brands fa-js"></i></div>
+     </div>
+   </div>
+   <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+ </section>
+
+<!-- ABOUT -->
+ <section class="section" id="about">
+   <div class="section-head reveal">
+     <div class="eyebrow">01 // Profile</div>
+     <h2 class="section-title">About the Operator</h2>
+     <p class="section-sub">A quick systems check on who's behind the console.</p>
+   </div>
+   <div class="about-grid">
+     <div class="about-panel glass reveal">
+       <h3><i class="fa-solid fa-id-badge"></i> Bio</h3>
+       <p>I'm a startup-minded Full Stack Developer and Online English Teacher based in Nigeria. I build scalable web applications using Python (Django), React, and modern frontend tools, combining technical expertise with creative problem-solving.</p>
+       <p>My background spans software development, communication, and digital marketing. I thrive in fast-moving environments where I can learn quickly, take ownership, and contribute meaningfully.</p>
+       <div class="stat-grid">
+         <div class="stat-card glass"><div class="num counter" data-target="3">0</div><div class="lab">Years</div></div>
+         <div class="stat-card glass"><div class="num counter" data-target="12">0</div><div class="lab">Projects</div></div>
+         <div class="stat-card glass"><div class="num counter" data-target="8">0</div><div class="lab">Clients</div></div>
+       </div>
+     </div>
+     <div class="highlight-list">
+       <div class="highlight-item glass reveal">
+         <i class="fa-solid fa-rocket"></i>
+         <div><h4>Startup Builder</h4><p>Startup-minded developer with experience building scalable applications from concept to deployment.</p></div>
+       </div>
+       <div class="highlight-item glass reveal reveal-delay-1">
+         <i class="fa-solid fa-chalkboard-user"></i>
+         <div><h4>Educator & Tutor</h4><p>Online English tutor delivering structured lessons with interactive digital tools for Year 6 students.</p></div>
+       </div>
+       <div class="highlight-item glass reveal reveal-delay-2">
+         <i class="fa-solid fa-pen-fancy"></i>
+         <div><h4>Content Creator</h4><p>Skilled in copywriting, content creation, and video editing for digital media and marketing.</p></div>
+       </div>
+       <div class="highlight-item glass reveal reveal-delay-3">
+         <i class="fa-solid fa-handshake"></i>
+         <div><h4>Marketing & Communications</h4><p>Bridges technical and non-technical teams with clear communication and customer engagement.</p></div>
+       </div>
+     </div>
+   </div>
+ </section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-head reveal">
+    <div class="eyebrow">02 // Skill Matrix</div>
+    <h2 class="section-title">Technical Arsenal</h2>
+    <p class="section-sub">Filter by category to inspect proficiency across the stack.</p>
+  </div>
+<div class="skill-tabs reveal">
+     <button class="skill-tab active" data-cat="all">All</button>
+     <button class="skill-tab" data-cat="frontend">Frontend</button>
+     <button class="skill-tab" data-cat="backend">Backend</button>
+     <button class="skill-tab" data-cat="devops">DevOps</button>
+     <button class="skill-tab" data-cat="tools">Tools</button>
+     <button class="skill-tab" data-cat="marketing">Marketing</button>
+     <button class="skill-tab" data-cat="soft">Soft Skills</button>
+   </div>
+  <div class="skill-grid" id="skillGrid"></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-head reveal">
+    <div class="eyebrow">03 // Deployments</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">A sample of shipped systems — hover a card to expand its brief.</p>
+  </div>
+  <div class="project-grid" id="projectGrid"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-head reveal">
+    <div class="eyebrow">04 // Timeline</div>
+    <h2 class="section-title">Mission Log</h2>
+    <p class="section-sub">Career milestones, chronologically ordered.</p>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-head reveal">
+    <div class="eyebrow">05 // Capabilities</div>
+    <h2 class="section-title">Services Offered</h2>
+    <p class="section-sub">Ways I can plug into your team or project.</p>
+  </div>
+  <div class="service-grid" id="serviceGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="section-head reveal">
+    <div class="eyebrow">06 // Transmissions</div>
+    <h2 class="section-title">What Collaborators Say</h2>
+  </div>
+  <div class="test-wrap reveal">
+    <div class="test-track">
+      <div class="test-slides glass" id="testSlides"></div>
+    </div>
+    <div class="test-nav" id="testNav"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-head reveal">
+    <div class="eyebrow">07 // Comms Channel</div>
+    <h2 class="section-title">Establish Connection</h2>
+    <p class="section-sub">Have a project in mind? Send a transmission — I typically respond within 24 hours.</p>
+  </div>
+  <div class="contact-grid">
+    <form class="contact-form glass reveal" id="contactForm">
+      <div class="field">
+        <label for="fname">Name</label>
+        <input id="fname" type="text" placeholder="Jane Doe" required>
+      </div>
+      <div class="field">
+        <label for="femail">Email</label>
+        <input id="femail" type="email" placeholder="jane@company.com" required>
+      </div>
+      <div class="field">
+        <label for="fmsg">Message</label>
+        <textarea id="fmsg" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn solid"><i class="fa-solid fa-paper-plane"></i> Transmit Message</button>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+    <div class="contact-info glass reveal reveal-delay-1">
+<div class="info-row">
+         <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+         <div><div class="lab">Email</div><div class="val">praiseotuka18@gmail.com</div></div>
+       </div>
+       <div class="info-row">
+         <div class="ic"><i class="fa-solid fa-phone"></i></div>
+         <div><div class="lab">Phone</div><div class="val">0701 892 0195, 08115729345</div></div>
+       </div>
+       <div class="info-row">
+         <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+         <div><div class="lab">Base</div><div class="val">Abia, Imo & Akwa Ibom, Nigeria</div></div>
+       </div>
+       <div>
+         <div class="lab" style="font-family:var(--font-mono);font-size:.7rem;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;">Network</div>
+         <div class="social-row">
+           <a href="https://www.linkedin.com/in/praise-otuka-619602315/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+           <a href="https://github.com/praisegirl151" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+           <a href="https://meet-praise.vercel.app/" target="_blank" rel="noopener" aria-label="Portfolio"><i class="fa-solid fa-globe"></i></a>
+         </div>
+       </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+   <div class="foot-divider"></div>
+   <div class="flogo">PRAISE_OTUKA</div>
+   <div class="fsocial">
+     <a href="https://www.linkedin.com/in/praise-otuka-619602315/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+     <a href="https://github.com/praisegirl151" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+     <a href="https://meet-praise.vercel.app/" target="_blank" rel="noopener" aria-label="Portfolio"><i class="fa-solid fa-globe"></i></a>
+     <a href="mailto:praiseotuka18@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+   </div>
+   <div class="copy">© 2026 Praise Otuka. All systems operational.</div>
+ </footer>
+
+<button id="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ============================================================
+   BOOT SEQUENCE
+=============================================================== */
+(function(){
+  const boot = document.getElementById('boot');
+  const lines = document.querySelectorAll('.boot-line');
+  const bar = document.getElementById('bootBar');
+  const pct = document.getElementById('bootPct');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if(reduced){ boot.classList.add('hidden'); document.body.style.overflow=''; }
+  else{
+    document.body.style.overflow='hidden';
+    lines.forEach((l,i)=>{
+      setTimeout(()=>{ l.style.transition='opacity .4s ease'; l.style.opacity=1; }, 260*i);
+    });
+    setTimeout(()=>{ bar.style.width='100%'; }, 300);
+    let p=0;
+    const pctInterval = setInterval(()=>{
+      p += Math.random()*14;
+      if(p>=100){ p=100; clearInterval(pctInterval); }
+      pct.textContent = Math.floor(p)+'%';
+    }, 150);
+    setTimeout(()=>{
+      boot.classList.add('hidden');
+      document.body.style.overflow='';
+    }, 2200);
+  }
+})();
+
+/* ============================================================
+   PARTICLE CANVAS
+=============================================================== */
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w,h,particles=[];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  const COUNT = reduced ? 0 : (window.innerWidth < 700 ? 35 : 75);
+  const colors = ['#00F5FF','#8A2BE2','#FF00FF','#0066FF'];
+  for(let i=0;i<COUNT;i++){
+    particles.push({
+      x:Math.random()*w, y:Math.random()*h,
+      r:Math.random()*1.6+.4,
+      vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25,
+      c:colors[Math.floor(Math.random()*colors.length)],
+      a:Math.random()*.5+.2
+    });
+  }
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=w; if(p.x>w)p.x=0;
+      if(p.y<0)p.y=h; if(p.y>h)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.c;
+      ctx.globalAlpha=p.a;
+      ctx.shadowBlur=8; ctx.shadowColor=p.c;
+      ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ============================================================
+   CURSOR GLOW
+=============================================================== */
+(function(){
+  const glow = document.getElementById('cursorGlow');
+  if(window.matchMedia('(pointer: coarse)').matches){ glow.style.display='none'; return; }
+  window.addEventListener('mousemove', e=>{
+    glow.style.left = e.clientX+'px';
+    glow.style.top = e.clientY+'px';
+  });
+})();
+
+/* ============================================================
+   NAV: burger + active link + scrolled state
+=============================================================== */
+(function(){
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', ()=>{
+    nav.classList.toggle('open');
+    const open = nav.classList.contains('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>nav.classList.remove('open')));
+
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section[id]');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        const link = document.querySelector('nav a[href="#'+entry.target.id+'"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>obs.observe(s));
+})();
+
+/* ============================================================
+   TYPING EFFECT (hero)
+=============================================================== */
+(function(){
+  const target = document.getElementById('typeTarget');
+const phrases = [
+     'Full Stack Developer',
+     'Startup Builder',
+     'Content Creator',
+     'Python / Django / React'
+   ];
+  let pIdx=0, cIdx=0, deleting=false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){ target.textContent = phrases[0]; return; }
+  function loop(){
+    const phrase = phrases[pIdx];
+    if(!deleting){
+      cIdx++;
+      target.textContent = phrase.slice(0,cIdx);
+      if(cIdx===phrase.length){ deleting=true; setTimeout(loop, 1400); return; }
+    } else {
+      cIdx--;
+      target.textContent = phrase.slice(0,cIdx);
+      if(cIdx===0){ deleting=false; pIdx=(pIdx+1)%phrases.length; }
+    }
+    setTimeout(loop, deleting?35:75);
+  }
+  loop();
+})();
+
+/* ============================================================
+   SCROLL REVEAL
+=============================================================== */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold:.15});
+  els.forEach(el=>obs.observe(el));
+})();
+
+/* ============================================================
+   COUNTERS
+=============================================================== */
+(function(){
+  const counters = document.querySelectorAll('.counter');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = +el.dataset.target;
+        const dur = 1400; const start = performance.now();
+        function step(now){
+          const p = Math.min((now-start)/dur, 1);
+          el.textContent = Math.floor(p*target);
+          if(p<1) requestAnimationFrame(step); else el.textContent = target;
+        }
+        requestAnimationFrame(step);
+        obs.unobserve(el);
+      }
+    });
+  }, {threshold:.6});
+  counters.forEach(c=>obs.observe(c));
+})();
+
+/* ============================================================
+   SKILLS DATA + RENDER
+=============================================================== */
+(function(){
+const skills = [
+     {name:'Python', icon:'fa-brands fa-python', cat:'backend', level:92},
+     {name:'Django', icon:'fa-solid fa-code', cat:'backend', level:85},
+     {name:'React', icon:'fa-brands fa-react', cat:'frontend', level:80},
+     {name:'HTML', icon:'fa-brands fa-html5', cat:'frontend', level:95},
+     {name:'CSS', icon:'fa-brands fa-css3-alt', cat:'frontend', level:90},
+     {name:'JavaScript', icon:'fa-brands fa-js', cat:'frontend', level:88},
+     {name:'Git', icon:'fa-brands fa-git-alt', cat:'devops', level:90},
+     {name:'GitHub', icon:'fa-brands fa-github', cat:'devops', level:88},
+     {name:'Google Workspace', icon:'fa-solid fa-folder', cat:'tools', level:90},
+     {name:'Slack', icon:'fa-brands fa-slack', cat:'tools', level:85},
+     {name:'Discord', icon:'fa-brands fa-discord', cat:'tools', level:85},
+     {name:'Zoom', icon:'fa-solid fa-video', cat:'tools', level:90},
+     {name:'Video Editing', icon:'fa-solid fa-video', cat:'tools', level:85},
+     {name:'CorelDRAW', icon:'fa-solid fa-palette', cat:'tools', level:82},
+     {name:'Content Creation', icon:'fa-solid fa-pen-fancy', cat:'marketing', level:88},
+     {name:'Copywriting', icon:'fa-solid fa-pen', cat:'marketing', level:85},
+     {name:'Public Speaking', icon:'fa-solid fa-microphone', cat:'soft', level:90},
+     {name:'Communication', icon:'fa-solid fa-comments', cat:'soft', level:95},
+     {name:'Leadership', icon:'fa-solid fa-users', cat:'soft', level:88},
+     {name:'Collaboration', icon:'fa-solid fa-handshake', cat:'soft', level:92},
+   ];
+  const grid = document.getElementById('skillGrid');
+  function render(cat){
+    grid.innerHTML='';
+    skills.filter(s=>cat==='all'||s.cat===cat).forEach(s=>{
+      const card = document.createElement('div');
+      card.className='skill-card glass reveal';
+      card.innerHTML = `
+        <div class="skill-top">
+          <div class="skill-name"><i class="${s.icon}"></i>${s.name}</div>
+          <div class="skill-pct">${s.level}%</div>
+        </div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-level="${s.level}"></div></div>`;
+      grid.appendChild(card);
+    });
+    const bars = grid.querySelectorAll('.skill-bar-fill');
+    const cards = grid.querySelectorAll('.skill-card');
+    const obs1 = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs1.unobserve(e.target); } });
+    },{threshold:.1});
+    cards.forEach(c=>obs1.observe(c));
+    const obs2 = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.style.width = e.target.dataset.level+'%'; obs2.unobserve(e.target); }
+      });
+    },{threshold:.4});
+    bars.forEach(b=>obs2.observe(b));
+  }
+  render('all');
+  document.querySelectorAll('.skill-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.skill-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      render(tab.dataset.cat);
+    });
+  });
+})();
+
+/* ============================================================
+   PROJECTS DATA + RENDER
+=============================================================== */
+(function(){
+const projects = [
+     {n:'01', title:'MEDCORE (MindCare/MedVerify)', desc:'A Hospital Management system with medicine verification, anonymous fake drug reporting, and mental health support. Built with Django and JavaScript.', tags:['Django','JavaScript','HTML','CSS'], c1:'#0066FF', c2:'#8A2BE2', demo:'https://meet-praise.vercel.app/', code:'https://github.com/praisegirl151'},
+     {n:'02', title:'ARIARIA', desc:'A responsive e-commerce website using HTML, CSS, and JavaScript. Optimized for mobile performance and accessibility.', tags:['HTML','CSS','JavaScript'], c1:'#8A2BE2', c2:'#FF00FF', demo:'https://meet-praise.vercel.app/', code:'https://github.com/praisegirl151'},
+     {n:'03', title:'SEWSURE', desc:'Fashion-tech startup connecting clients with verified tailors through secure digital platform with escrow payments and order tracking.', tags:['Django','Bootstrap','HTML','CSS','JavaScript'], c1:'#00F5FF', c2:'#0066FF', demo:'https://meet-praise.vercel.app/', code:'https://github.com/praisegirl151'},
+   ];
+  const grid = document.getElementById('projectGrid');
+  projects.forEach(p=>{
+    const card = document.createElement('article');
+    card.className='project-card reveal';
+    card.style.setProperty('--card1', p.c1);
+    card.style.setProperty('--card2', p.c2);
+    card.innerHTML = `
+      <div class="pc-bg"></div>
+      <div class="pc-index">${p.n}</div>
+      <div class="pc-body">
+        <div class="pc-tags">${p.tags.map(t=>`<span class="pc-tag">${t}</span>`).join('')}</div>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="pc-links">
+          <a href="${p.demo}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          <a href="${p.code}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:.1});
+  grid.querySelectorAll('.project-card').forEach(c=>obs.observe(c));
+})();
+
+/* ============================================================
+   EXPERIENCE TIMELINE DATA
+=============================================================== */
+(function(){
+const exp = [
+     {date:'2024 — Present', role:'Online English & Literature Tutor', org:'Letters & Words Academy', desc:'Deliver structured virtual lessons to Year 6 students, teaching reading, grammar, creative writing, and literary analysis.'},
+     {date:'2024 — Present', role:'Marketing Lead / Technical Support', org:'Ipoint Hub', desc:'Leverage data analysis to identify consumer trends and execute digital marketing campaigns. Bridge communication between technical team and customers.'},
+     {date:'2024 — 2025', role:'Data Analyst / Customer Support', org:'NERC, Uyo Forum', desc:'Analyzed consumer datasets to identify bottlenecks and improve regulatory compliance. Documented service inquiries and resolutions.'},
+     {date:'2023 — Present', role:'Assistant Chief Designer & Tutor', org:'Alpha Cyber Institute', desc:'Instructed students in web design fundamentals and managed virtual learning platforms. Designed digital assets for instructional materials.'},
+     {date:'Oct 2025 — Present', role:'Full-Stack Developer Intern', org:'LearnFactory Nigeria', desc:'Developed full-stack web applications using Django. Collaborated on frontend interfaces and participated in code reviews and agile sprints.'},
+   ];
+  const tl = document.getElementById('timeline');
+  exp.forEach(e=>{
+    const item = document.createElement('div');
+    item.className='t-item reveal';
+    item.innerHTML = `
+      <div class="t-dot"></div>
+      <div class="t-card glass">
+        <span class="t-date">${e.date}</span>
+        <h3>${e.org}</h3>
+        <span class="t-role">${e.role}</span>
+        <p>${e.desc}</p>
+      </div>`;
+    tl.appendChild(item);
+  });
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
+  },{threshold:.15});
+  tl.querySelectorAll('.t-item').forEach(i=>obs.observe(i));
+})();
+
+/* ============================================================
+   SERVICES DATA
+=============================================================== */
+(function(){
+const services = [
+     {icon:'fa-solid fa-code', title:'Full Stack Development', desc:'Scalable web applications built with Django backend, React frontend, and modern development practices.'},
+     {icon:'fa-solid fa-rocket', title:'Startup Building', desc:'End-to-end product development from concept to deployment, with focus on lean and iterative approaches.'},
+     {icon:'fa-solid fa-chalkboard-user', title:'English Tutoring', desc:'Online English and Literature instruction for Year 6 students using interactive digital learning tools.'},
+     {icon:'fa-solid fa-pen-fancy', title:'Content Creation', desc:'Copywriting, content writing, and digital media creation for marketing and educational purposes.'},
+     {icon:'fa-solid fa-bullhorn', title:'Marketing & Communications', desc:'Digital marketing campaigns, customer engagement, and cross-functional team communication.'},
+     {icon:'fa-solid fa-video', title:'Video Editing', desc:'Creative video editing and post-production services for digital content and presentations.'},
+   ];
+  const grid = document.getElementById('serviceGrid');
+  services.forEach(s=>{
+    const card = document.createElement('div');
+    card.className='service-card glass reveal';
+    card.innerHTML = `<div class="service-icon"><i class="${s.icon}"></i></div><h3>${s.title}</h3><p>${s.desc}</p>`;
+    grid.appendChild(card);
+  });
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:.15});
+  grid.querySelectorAll('.service-card').forEach(c=>obs.observe(c));
+})();
+
+/* ============================================================
+   TESTIMONIALS CAROUSEL
+=============================================================== */
+(function(){
+const data = [
+     {q:'Praise combines deep technical skills with exceptional communication. Her startup mindset and full-stack expertise helped us ship a complex application in record time.', n:'Maria Johnson', r:'Academic Coordinator, Letters & Words Academy', i:'MJ'},
+     {q:'The MEDCORE hospital management system Praise built streamlined our entire workflow. Her ability to bridge technical solutions with user needs is remarkable.', n:'Dr. Samuel Eze', r:'Director, MEDCORE Project', i:'SE'},
+     {q:'Outstanding developer who brings creativity to every project. Her content creation and marketing skills made our product launch highly successful.', n:'Grace Okonkwo', r:'Lead, Alpha Cyber Institute', i:'GO'},
+   ];
+  const slidesEl = document.getElementById('testSlides');
+  const navEl = document.getElementById('testNav');
+  data.forEach(d=>{
+    const slide = document.createElement('div');
+    slide.className='test-slide';
+    slide.innerHTML = `<i class="fa-solid fa-quote-left quote"></i><p>"${d.q}"</p>
+      <div class="test-person"><div class="test-avatar">${d.i}</div><div><div class="name">${d.n}</div><div class="role">${d.r}</div></div></div>`;
+    slidesEl.appendChild(slide);
+    const dot = document.createElement('div');
+    dot.className='test-dot';
+    navEl.appendChild(dot);
+  });
+  let idx=0;
+  const dots = navEl.querySelectorAll('.test-dot');
+  function go(i){
+    idx = (i+data.length)%data.length;
+    slidesEl.style.transform = `translateX(-${idx*100}%)`;
+    dots.forEach(d=>d.classList.remove('active'));
+    dots[idx].classList.add('active');
+  }
+  dots.forEach((d,i)=>d.addEventListener('click', ()=>go(i)));
+  go(0);
+  let auto = setInterval(()=>go(idx+1), 5500);
+  const wrap = document.querySelector('.test-wrap');
+  wrap.addEventListener('mouseenter', ()=>clearInterval(auto));
+  wrap.addEventListener('mouseleave', ()=>{ auto = setInterval(()=>go(idx+1), 5500); });
+})();
+
+/* ============================================================
+   CONTACT FORM (front-end only)
+=============================================================== */
+(function(){
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    msg.textContent = '> Transmitting...';
+    setTimeout(()=>{
+      msg.textContent = '> Message received. Praise will respond within 24 hours. [OK]';
+      form.reset();
+    }, 1000);
+  });
+})();
+
+/* ============================================================
+   BACK TO TOP
+=============================================================== */
+(function(){
+  const btn = document.getElementById('to-top');
+  window.addEventListener('scroll', ()=>{
+    btn.classList.toggle('show', window.scrollY > 600);
+  });
+  btn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
